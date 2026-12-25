@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import time
 import urllib.error
 import urllib.request
@@ -27,7 +26,7 @@ PER_CALL_TIMEOUT_SEC = 60.0
 TOTAL_EXPERIMENT_BUDGET_SEC = 240.0
 MAX_RETRIES_PER_STANZA = 4
 
-STANZA_PROMPTS: List[Dict[str, str]] = [
+STANZA_PROMPTS: List[Dict[str, Any]] = [
     {
         "stanza_id": "S1_NORTH_POLE_CALCULATOR",
         "theme": "Enneract Santa putting on a fluffy beard over a gumball calculator on Christmas Eve",
@@ -211,10 +210,13 @@ def run_dual_arm_experiment(
             attempts += 1
             feedback = ""
             if accepted_audit and accepted_audit.errors:
-                feedback = f" Fix these rhyme/meter errors from your previous try: {', '.join(accepted_audit.errors)}."
+                feedback = (
+                    f" Fix these rhyme/meter errors from your previous try: "
+                    f"{', '.join(accepted_audit.errors)}."
+                )
             prompt = (
-                f"Write a 4-line AABB stanza in bouncy 11-syllable Christmas meter about: {spec['theme']}. "
-                f"Use exact end rhymes ({spec['rhyme_hint']}).{feedback}"
+                f"Write a 4-line AABB stanza in bouncy 11-syllable Christmas meter about: "
+                f"{spec['theme']}. Use exact end rhymes ({spec['rhyme_hint']}).{feedback}"
             )
             candidate = query_local_qwen(
                 prompt,
@@ -298,4 +300,3 @@ print(f"TTS Gate F3 passed: {receipt['tts_phonetic_lock_gate_f3']['passed']}")
 print(f"Receipt SHA-256: {receipt['sha256']}")
 if name == "main":
 main()
-
