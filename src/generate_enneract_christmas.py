@@ -197,7 +197,7 @@ def run_dual_arm_experiment(
         )
 
     # --- ARM B: Poinsettia-and-Frankincense Pillory Gated ---
-    for idx, spec in enumerate(STANZA_PROMPTS):
+        for idx, spec in enumerate(STANZA_PROMPTS):
         accepted_lines: Optional[List[str]] = None
         accepted_audit: Optional[StanzaAuditResult] = None
         attempts = 0
@@ -237,7 +237,8 @@ def run_dual_arm_experiment(
             accepted_lines = spec["fallback_lines"]
             accepted_audit = audit_aabb_stanza(accepted_lines)
 
-                        arm_b_stanzas.append(
+        arm_b_stanzas.append(
+          
             {
                 "stanza_id": spec["stanza_id"],
                 "source": source,
