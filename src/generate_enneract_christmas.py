@@ -197,7 +197,7 @@ def run_dual_arm_experiment(
         )
 
     # --- ARM B: Poinsettia-and-Frankincense Pillory Gated ---
-        for idx, spec in enumerate(STANZA_PROMPTS):
+    for idx, spec in enumerate(STANZA_PROMPTS):
         accepted_lines: Optional[List[str]] = None
         accepted_audit: Optional[StanzaAuditResult] = None
         attempts = 0
@@ -238,7 +238,6 @@ def run_dual_arm_experiment(
             accepted_audit = audit_aabb_stanza(accepted_lines)
 
         arm_b_stanzas.append(
-          
             {
                 "stanza_id": spec["stanza_id"],
                 "source": source,
@@ -251,7 +250,7 @@ def run_dual_arm_experiment(
             }
         )
 
-    raw_poem_b = "\n\n".join("\n".join(s["lines"]) for s in arm_b_stanzas)
+    raw_poem_b = (chr(10) * 2).join(chr(10).join(s["lines"]) for s in arm_b_stanzas)
     gb_alan_script = lock_phonetics_for_gb_alan(raw_poem_b)
     tts_gate = verify_tts_phonetic_lock(gb_alan_script)
 
@@ -278,7 +277,6 @@ def run_dual_arm_experiment(
     receipt["sha256"] = digest
     return receipt
 
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Enneract Santa dual-arm rhyme pillory experiment.")
     parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
@@ -299,13 +297,12 @@ def main() -> None:
 
     out_txt_path = Path(args.out_tts_txt)
     out_txt_path.parent.mkdir(parents=True, exist_ok=True)
-    out_txt_path.write_text(receipt["gb_alan_narration_script"] + "\n", encoding="utf-8")
+    out_txt_path.write_text(receipt["gb_alan_narration_script"] + chr(10), encoding="utf-8")
 
     print(f"Arm A passed: {receipt['arm_a_unguarded']['passed_count']}/4")
     print(f"Arm B passed: {receipt['arm_b_pillory_gated']['passed_count']}/4")
     print(f"TTS Gate F3 passed: {receipt['tts_phonetic_lock_gate_f3']['passed']}")
     print(f"Receipt SHA-256: {receipt['sha256']}")
-
 
 if __name__ == "__main__":
     main()
