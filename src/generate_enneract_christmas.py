@@ -237,7 +237,7 @@ def run_dual_arm_experiment(
             accepted_lines = spec["fallback_lines"]
             accepted_audit = audit_aabb_stanza(accepted_lines)
 
-                arm_b_stanzas.append(
+                        arm_b_stanzas.append(
             {
                 "stanza_id": spec["stanza_id"],
                 "source": source,
