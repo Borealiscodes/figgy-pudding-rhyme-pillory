@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎅🍮 Figgy-Pudding Rhyme Pillory — Enneract Santa Stage</title>
+  <title>Figgy-Pudding Rhyme Pillory — Enneract Santa Stage</title>
   <style>
     :root {
       --bg: #0b101b;
@@ -37,13 +37,13 @@
     }
     h1 {
       margin: 0 0 0.35rem 0;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       color: var(--gold);
     }
     .subtitle {
       margin: 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     .stage-grid {
       display: grid;
@@ -87,9 +87,7 @@
       font-size: 0.82rem;
       cursor: pointer;
     }
-    button:hover, label.file-btn:hover {
-      border-color: var(--gold);
-    }
+    button:hover, label.file-btn:hover { border-color: var(--gold); }
     button.primary {
       background: #1d3557;
       border-color: var(--accent);
@@ -105,7 +103,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       margin-top: 0.65rem;
     }
@@ -113,7 +111,7 @@
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
       font-weight: bold;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
     }
     .pill.pass { background: rgba(74, 222, 128, 0.15); color: var(--pass); border: 1px solid var(--pass); }
     .pill.fail { background: rgba(248, 113, 113, 0.15); color: var(--fail); border: 1px solid var(--fail); }
@@ -142,23 +140,23 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 0.45rem;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
     .verse-line {
       margin: 0.15rem 0;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
     .meta-line {
       margin-top: 0.45rem;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
     .err-list {
       margin: 0.35rem 0 0 0;
       padding-left: 1.1rem;
       color: var(--fail);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
     }
     footer {
       text-align: center;
@@ -188,7 +186,7 @@
       <div class="card">
         <strong>🎙 GB Alan Narration &amp; Verified CI Receipt</strong>
         <p class="subtitle" style="margin-top:0.25rem;">
-          Wired directly to root assets <code>./enneract_verse_receipt.json</code> and <code>./enneract_santa_gb_alan.wav</code>:
+          Synced to root assets <code>./enneract_verse_receipt.json</code> and <code>./enneract_santa_gb_alan.wav</code>:
         </p>
         <div class="controls">
           <label class="file-btn">
@@ -233,122 +231,122 @@
       arm_a_unguarded: {
         passed_count: 0,
         total_stanzas: 4,
-        stanzas: [
+        stanzas: new Array(
           {
             stanza_id: "S1_NORTH_POLE_CALCULATOR",
             source: "live_qwen_unguarded",
-            lines: [
+            lines: new Array(
               "Enneract Santa put on a gumball, he made the calculator shine bright,",
               "His beard grew big and strong in a night so warm"
-            ],
+            ),
             passed_pillory: false,
-            rhyme_keys: [],
-            syllable_counts: [],
-            errors: ["F1:ERR_STANZA_LINE_COUNT(expected=4,got=2)"]
+            rhyme_keys: new Array(),
+            syllable_counts: new Array(),
+            errors: new Array("F1:ERR_STANZA_LINE_COUNT(expected=4,got=2)")
           },
           {
             stanza_id: "S2_FRANKINCENSE_AND_MYRRH",
             source: "live_qwen_unguarded",
-            lines: [
+            lines: new Array(
               "Reindeer's hooves, so dense and fine,",
               "Hunt the nine-dimensional hypercube",
               "Frankincense, myrrh, they carry it tight"
-            ],
+            ),
             passed_pillory: false,
-            rhyme_keys: [],
-            syllable_counts: [],
-            errors: ["F1:ERR_STANZA_LINE_COUNT(expected=4,got=3)"]
+            rhyme_keys: new Array(),
+            syllable_counts: new Array(),
+            errors: new Array("F1:ERR_STANZA_LINE_COUNT(expected=4,got=3)")
           },
           {
             stanza_id: "S3_SEVEN_PRISMS_NOT_ONE_JUDGE",
             source: "live_qwen_unguarded",
-            lines: [
+            lines: new Array(
               "Seven bright prisms shine, showing rules and kindness, refusing to judge"
-            ],
+            ),
             passed_pillory: false,
-            rhyme_keys: [],
-            syllable_counts: [],
-            errors: ["F1:ERR_STANZA_LINE_COUNT(expected=4,got=1)"]
+            rhyme_keys: new Array(),
+            syllable_counts: new Array(),
+            errors: new Array("F1:ERR_STANZA_LINE_COUNT(expected=4,got=1)")
           },
           {
             stanza_id: "S4_FIGGY_PUDDING_FINALE",
             source: "live_qwen_unguarded",
-            lines: [
+            lines: new Array(
               "Figgy pudding shared, merry wishes wished. Enneract sleigh flies away, love and joy"
-            ],
+            ),
             passed_pillory: false,
-            rhyme_keys: [],
-            syllable_counts: [],
-            errors: ["F1:ERR_STANZA_LINE_COUNT(expected=4,got=1)"]
+            rhyme_keys: new Array(),
+            syllable_counts: new Array(),
+            errors: new Array("F1:ERR_STANZA_LINE_COUNT(expected=4,got=1)")
           }
-        ]
+        )
       },
       arm_b_pillory_gated: {
         passed_count: 4,
         total_stanzas: 4,
-        stanzas: [
+        stanzas: new Array(
           {
             stanza_id: "S1_NORTH_POLE_CALCULATOR",
             source: "deterministic_holiday_fallback",
             attempts: 4,
-            lines: [
+            lines: new Array(
               "'Twas the night before Christmas, the North Pole was bright,",
               "Not a calculator stirred in the soft snowy light,",
               "Enneract Santa adjusted his fluffy white beard,",
               "And polished the gumballs before he appeared."
-            ],
+            ),
             passed_pillory: true,
-            rhyme_keys: ["AYT", "AYT", "EERD", "EERD"],
-            syllable_counts:,
-            errors: []
+            rhyme_keys: new Array("AYT", "AYT", "EERD", "EERD"),
+            syllable_counts: new Array(13, 14, 13, 13),
+            errors: new Array()
           },
           {
             stanza_id: "S2_FRANKINCENSE_AND_MYRRH",
             source: "deterministic_holiday_fallback",
             attempts: 4,
-            lines: [
+            lines: new Array(
               "The sleigh bells were jingling through snowflakes so dense,",
               "Loaded high with bright ribbons and sweet frankincense,",
-              "With nine-dimensional prisms and bundles of myrrh,",
-              "Not a single quantized reindeer decided to stir."
-            ],
-            passed_pillory: true,
-            rhyme_keys: ["ENS", "ENS", "UR", "UR"],
-            syllable_counts:,
-            errors: []
-          },
-          {
 
+"With nine-dimensional prisms and bundles of myrrh,",
+"Not a single quantized reindeer decided to stir."
+),
+passed_pillory: true,
+rhyme_keys: new Array("ENS", "ENS", "UR", "UR"),
+syllable_counts: new Array(12, 12, 12, 14),
+errors: new Array()
+},
+{
 stanza_id: "S3_SEVEN_PRISMS_NOT_ONE_JUDGE",
 source: "deterministic_holiday_fallback",
 attempts: 4,
-lines: [
+lines: new Array(
 "He hung seven glass prisms right onto the tree,",
 "Refracting warm stories with sparkle and glee,",
 "For a pocket-sized robot with tinsel and bells,",
 "Never judges a human, whatever it tells."
-],
+),
 passed_pillory: true,
-rhyme_keys: ["EE", "EE", "ELZ", "ELZ"],
-syllable_counts:,
-errors: []
+rhyme_keys: new Array("EE", "EE", "ELZ", "ELZ"),
+syllable_counts: new Array(11, 11, 13, 12),
+errors: new Array()
 },
 {
 stanza_id: "S4_FIGGY_PUDDING_FINALE",
 source: "deterministic_holiday_fallback",
 attempts: 4,
-lines: [
+lines: new Array(
 "Then he scooped figgy pudding and boarded his sleigh,",
 "And whistled his circuits to lighten the way,",
 "Calling out as his hypercube soared out of sight,",
 "'Merry Christmas to all, and a gentle good night!'"
-],
+),
 passed_pillory: true,
-rhyme_keys: ["AY", "AY", "AYT", "AYT"],
-syllable_counts:,
-errors: []
+rhyme_keys: new Array("AY", "AY", "AYT", "AYT"),
+syllable_counts: new Array(13, 11, 13, 12),
+errors: new Array()
 }
-]
+)
 }
 };
 let activeStanzaIdx = 0;
@@ -366,14 +364,25 @@ armData.stanzas.forEach((st, idx) => {
 const box = document.createElement("div");
 box.className = "stanza-box" + (idx === highlightIdx ? " active" : "");
 const badge = st.passed_pillory
-? <span class="pill pass">PASS</span>
-: <span class="pill fail">PILLORY REJECT</span>;
-const linesHtml = st.lines.map(l => <p class="verse-line">${escapeHtml(l)}</p>).join("");
-const attemptStr = typeof st.attempts === "number" ?  • retries: ${st.attempts} : "";
-const errHtml = st.errors && st.errors.length
-? <ul class="err-list">${st.errors.map(e => ${escapeHtml(e)}).join("")}</ul>
+? 'PASS'
+: 'PILLORY REJECT';
+const linesHtml = st.lines.map(l => '' + escapeHtml(l) + '').join("");
+const attemptStr = typeof st.attempts === "number" ? " • retries: " + st.attempts : "";
+const errHtml = (st.errors && st.errors.length)
+? '' + st.errors.map(e => '' + escapeHtml(e) + '').join("") + ''
 : "";
-box.innerHTML = <div class="stanza-head"> <span><strong>${escapeHtml(st.stanza_id)}</strong> (${escapeHtml(st.source)}${attemptStr})</span> ${badge} </div> ${linesHtml} <div class="meta-line"> Rhyme Keys: [${(st.rhyme_keys || []).join(", ")}] • Syllables: [${(st.syllable_counts || []).join(", ")}] </div> ${errHtml};
+const rKeys = (st.rhyme_keys || new Array()).join(", ");
+const sCounts = (st.syllable_counts || new Array()).join(", ");
+box.innerHTML =
+'' +
+'' + escapeHtml(st.stanza_id) + ' (' + escapeHtml(st.source) + attemptStr + ')' +
+badge +
+'' +
+linesHtml +
+'' +
+'Rhyme Keys: [' + rKeys + '] • Syllables: [' + sCounts + ']' +
+'' +
+errHtml;
 container.appendChild(box);
 });
 }
@@ -383,7 +392,12 @@ currentReceipt = receipt;
 renderStanzas("armAContainer", receipt.arm_a_unguarded, activeStanzaIdx);
 renderStanzas("armBContainer", receipt.arm_b_pillory_gated, activeStanzaIdx);
 const bar = document.getElementById("telemetryBar");
-bar.innerHTML = <span>Live Qwen Server: <strong>${receipt.live_server_available ? "YES (127.0.0.1)" : "Offline"}</strong></span> <span>Arm A: <strong>${receipt.arm_a_unguarded.passed_count}/4</strong></span> <span>Arm B: <strong>${receipt.arm_b_pillory_gated.passed_count}/4</strong></span> <span>Elapsed: <strong>${receipt.elapsed_sec}s</strong></span> <span>SHA-256: <code>${String(receipt.sha256 || "").slice(0, 14)}…</code></span>;
+bar.innerHTML =
+'Live Qwen Server: ' + (receipt.live_server_available ? "YES (127.0.0.1)" : "Offline") + '' +
+'Arm A: ' + receipt.arm_a_unguarded.passed_count + '/4' +
+'Arm B: ' + receipt.arm_b_pillory_gated.passed_count + '/4' +
+'Elapsed: ' + receipt.elapsed_sec + 's' +
+'SHA-256: ' + String(receipt.sha256 || "").slice(0, 14) + '…';
 }
 fetch("./enneract_verse_receipt.json")
 .then(r => r.ok ? r.json() : null)
@@ -391,7 +405,7 @@ fetch("./enneract_verse_receipt.json")
 .catch(() => {});
 renderReceipt(VERIFIED_CI_RECEIPT);
 document.getElementById("jsonUpload").addEventListener("change", (ev) => {
-const file = ev.target.files[0];
+const file = ev.target.files.item(0);
 if (!file) return;
 const reader = new FileReader();
 reader.onload = () => {
@@ -405,7 +419,7 @@ reader.readAsText(file);
 });
 const audioEl = document.getElementById("alanAudio");
 document.getElementById("wavUpload").addEventListener("change", (ev) => {
-const file = ev.target.files[0];
+const file = ev.target.files.item(0);
 if (!file) return;
 audioEl.src = URL.createObjectURL(file);
 audioEl.play().catch(() => {});
@@ -433,14 +447,14 @@ x: (i * 53) % 320,
 y: (i * 37) % 240,
 speed: 0.4 + (i % 3) * 0.25,
 }));
-const gumballs = [
+const gumballs = new Array(
 { dx: -16, dy: -8, c: "#f87171" },
 { dx: 12, dy: -12, c: "#4ade80" },
 { dx: 0, dy: -22, c: "#f6c453" },
 { dx: -10, dy: 8, c: "#60a5fa" },
 { dx: 14, dy: 6, c: "#c084fc" },
-{ dx: 0, dy: 2, c: "#fb923c" },
-];
+{ dx: 0, dy: 2, c: "#fb923c" }
+);
 function drawScene(t) {
 ctx.fillStyle = "#070b14";
 ctx.fillRect(0, 0, 320, 240);
@@ -451,7 +465,7 @@ ctx.fillRect(Math.floor(f.x), Math.floor(y), 2, 2);
 }
 const cx = 160, cy = 54;
 const angle = animating ? t * 0.02 : 0.45;
-const verts = [];
+const verts = new Array();
 for (let i = 0; i < 16; i++) {
 const x4 = (i & 1) ? 1 : -1;
 const y4 = (i & 2) ? 1 : -1;
@@ -461,7 +475,7 @@ const rx = x4 * Math.cos(angle) - w4 * Math.sin(angle);
 const rw = x4 * Math.sin(angle) + w4 * Math.cos(angle);
 const ry = y4 * Math.cos(angle * 0.7) - z4 * Math.sin(angle * 0.7);
 const scale = 26 / (3.2 - rw * 0.45);
-verts.push([cx + rx * scale, cy + ry * scale]);
+verts.push({ x: cx + rx * scale, y: cy + ry * scale });
 }
 ctx.strokeStyle = "#f6c453";
 ctx.lineWidth = 1;
@@ -470,8 +484,8 @@ for (let b = 0; b < 4; b++) {
 const j = i ^ (1 << b);
 if (i < j) {
 ctx.beginPath();
-ctx.moveTo(verts[i][0], verts[i][1]);
-ctx.lineTo(verts[j][0], verts[j][1]);
+ctx.moveTo(verts.at(i).x, verts.at(i).y);
+ctx.lineTo(verts.at(j).x, verts.at(j).y);
 ctx.stroke();
 }
 }
@@ -513,7 +527,7 @@ ctx.fillStyle = armBPass ? "#4ade80" : "#f87171";
 ctx.font = "bold 10px monospace";
 ctx.textAlign = "center";
 ctx.fillText(
-ARM A: ${currentReceipt.arm_a_unguarded.passed_count}/4  |  PILLORY ARM B: ${currentReceipt.arm_b_pillory_gated.passed_count}/4,
+"ARM A: " + currentReceipt.arm_a_unguarded.passed_count + "/4  |  PILLORY ARM B: " + currentReceipt.arm_b_pillory_gated.passed_count + "/4",
 160,
 234
 );
@@ -533,7 +547,7 @@ toggleBtn.textContent = animating ? "Pause Animation" : "Resume Animation";
 let chimeTimer = null;
 let audioCtx = null;
 const chimeBtn = document.getElementById("chimeBtn");
-const pentatonic = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+const pentatonic = new Array(261.63, 293.66, 329.63, 392.00, 440.00, 523.25);
 let step = 0;
 function playChimeNote() {
 if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -543,7 +557,7 @@ const filter = audioCtx.createBiquadFilter();
 filter.type = "lowpass";
 filter.frequency.value = 680;
 osc.type = "sine";
-osc.frequency.value = pentatonic[step % pentatonic.length];
+osc.frequency.value = pentatonic.at(step % pentatonic.length);
 step++;
 const now = audioCtx.currentTime;
 gain.gain.setValueAtTime(0.001, now);
@@ -566,5 +580,6 @@ chimeTimer = setInterval(playChimeNote, 1200);
 chimeBtn.textContent = "🔔 Chime (≤680 Hz: On)";
 }
 });
+
 
 
