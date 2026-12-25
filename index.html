@@ -350,39 +350,45 @@ errors: new Array()
 }
 };
 let activeStanzaIdx = 0;
-function escapeHtml(str) {
-return String(str)
-.replace(/&/g, "&")
-.replace(/</g, "<")
-.replace(/>/g, ">")
-.replace(/"/g, """);
-}
 function renderStanzas(containerId, armData, highlightIdx) {
 const container = document.getElementById(containerId);
-container.innerHTML = "";
+container.replaceChildren();
 armData.stanzas.forEach((st, idx) => {
 const box = document.createElement("div");
-box.className = "stanza-box" + (idx === highlightIdx ? " active" : "");
-const badge = st.passed_pillory
-? 'PASS'
-: 'PILLORY REJECT';
-const linesHtml = st.lines.map(l => '' + escapeHtml(l) + '').join("");
+box.className = idx === highlightIdx ? "stanza-box active" : "stanza-box";
+const head = document.createElement("div");
+head.className = "stanza-head";
+const titleSpan = document.createElement("span");
 const attemptStr = typeof st.attempts === "number" ? " • retries: " + st.attempts : "";
-const errHtml = (st.errors && st.errors.length)
-? '' + st.errors.map(e => '' + escapeHtml(e) + '').join("") + ''
-: "";
+titleSpan.textContent = st.stanza_id + " (" + st.source + attemptStr + ")";
+const badge = document.createElement("span");
+badge.className = st.passed_pillory ? "pill pass" : "pill fail";
+badge.textContent = st.passed_pillory ? "PASS" : "PILLORY REJECT";
+head.appendChild(titleSpan);
+head.appendChild(badge);
+box.appendChild(head);
+st.lines.forEach((lineText) => {
+const p = document.createElement("p");
+p.className = "verse-line";
+p.textContent = lineText;
+box.appendChild(p);
+});
+const meta = document.createElement("div");
+meta.className = "meta-line";
 const rKeys = (st.rhyme_keys || new Array()).join(", ");
 const sCounts = (st.syllable_counts || new Array()).join(", ");
-box.innerHTML =
-'' +
-'' + escapeHtml(st.stanza_id) + ' (' + escapeHtml(st.source) + attemptStr + ')' +
-badge +
-'' +
-linesHtml +
-'' +
-'Rhyme Keys: [' + rKeys + '] • Syllables: [' + sCounts + ']' +
-'' +
-errHtml;
+meta.textContent = "Rhyme Keys: [" + rKeys + "] • Syllables: [" + sCounts + "]";
+box.appendChild(meta);
+if (st.errors && st.errors.length > 0) {
+const ul = document.createElement("ul");
+ul.className = "err-list";
+st.errors.forEach((errText) => {
+const li = document.createElement("li");
+li.textContent = errText;
+ul.appendChild(li);
+});
+box.appendChild(ul);
+}
 container.appendChild(box);
 });
 }
@@ -392,16 +398,23 @@ currentReceipt = receipt;
 renderStanzas("armAContainer", receipt.arm_a_unguarded, activeStanzaIdx);
 renderStanzas("armBContainer", receipt.arm_b_pillory_gated, activeStanzaIdx);
 const bar = document.getElementById("telemetryBar");
-bar.innerHTML =
-'Live Qwen Server: ' + (receipt.live_server_available ? "YES (127.0.0.1)" : "Offline") + '' +
-'Arm A: ' + receipt.arm_a_unguarded.passed_count + '/4' +
-'Arm B: ' + receipt.arm_b_pillory_gated.passed_count + '/4' +
-'Elapsed: ' + receipt.elapsed_sec + 's' +
-'SHA-256: ' + String(receipt.sha256 || "").slice(0, 14) + '…';
+bar.replaceChildren();
+const items = new Array(
+"Live Qwen Server: " + (receipt.live_server_available ? "YES (127.0.0.1)" : "Offline"),
+"Arm A: " + receipt.arm_a_unguarded.passed_count + "/4",
+"Arm B: " + receipt.arm_b_pillory_gated.passed_count + "/4",
+"Elapsed: " + receipt.elapsed_sec + "s",
+"SHA-256: " + String(receipt.sha256 || "").slice(0, 14) + "…"
+);
+items.forEach((txt) => {
+const span = document.createElement("span");
+span.textContent = txt;
+bar.appendChild(span);
+});
 }
 fetch("./enneract_verse_receipt.json")
-.then(r => r.ok ? r.json() : null)
-.then(data => { if (data) renderReceipt(data); })
+.then((r) => (r.ok ? r.json() : null))
+.then((data) => { if (data) renderReceipt(data); })
 .catch(() => {});
 renderReceipt(VERIFIED_CI_RECEIPT);
 document.getElementById("jsonUpload").addEventListener("change", (ev) => {
@@ -463,7 +476,8 @@ for (const f of flakes) {
 const y = animating ? (f.y + t * f.speed) % 240 : f.y;
 ctx.fillRect(Math.floor(f.x), Math.floor(y), 2, 2);
 }
-const cx = 160, cy = 54;
+const cx = 160;
+const cy = 54;
 const angle = animating ? t * 0.02 : 0.45;
 const verts = new Array();
 for (let i = 0; i < 16; i++) {
