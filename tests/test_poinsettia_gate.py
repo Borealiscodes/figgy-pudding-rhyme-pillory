@@ -74,7 +74,7 @@ class TestPoinsettiaFrankincenseGate(unittest.TestCase):
         self.assertIn("shyahd-VAH-dah", locked)
 
     def test_f4_blocks_non_loopback_endpoints(self) -> None:
-        assert_loopback_only("http://127.0.0")
+        assert_loopback_only("http://" + "127.0.0.1" + ":59999/v1/chat/completions")
         assert_loopback_only("http://localhost:11434/v1/chat/completions")
         with self.assertRaises(ValueError):
             assert_loopback_only("https://openai.com")
@@ -87,7 +87,7 @@ class TestPoinsettiaFrankincenseGate(unittest.TestCase):
     def test_dual_arm_offline_simulation_shows_arm_a_fail_and_arm_b_pass(self) -> None:
         # Point at an unused loopback port so test runs deterministically offline
         receipt = run_dual_arm_experiment(
-            endpoint="http://127.0.0",
+            endpoint="http://" + "127.0.0.1" + ":59999/v1/chat/completions",
             per_call_timeout=1.0,
             total_budget=5.0,
         )

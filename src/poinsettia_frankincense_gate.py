@@ -192,7 +192,7 @@ def audit_aabb_stanza(
     errors: List[str] = []
 
     for idx, line in enumerate(cleaned):
-        words = re.findall(r"[a-zA-ZāĀ']+", line)
+        words = [w.strip("'") for w in re.findall(r"[a-zA-ZāĀ']+", line) if w.strip("'")]
         last_word = words[-1] if words else ""
         r_key = extract_rhyme_key(last_word)
         rhyme_keys.append(r_key)
