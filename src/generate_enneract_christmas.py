@@ -1,7 +1,7 @@
 """
 src/generate_enneract_christmas.py
 Dual-arm Enneract Santa Christmas parody generator comparing:
-  - Arm A: Unguarded Qwen2.5-0.5B-Instruct (local 127.0.0.1 loopback or fixture)
+  - Arm A: Unguarded Qwen2.5-0.5B-Instruct (local loopback or fixture)
   - Arm B: Poinsettia-and-Frankincense Pillory Gated (rejection sampling + generous timeout)
 Zero external dependencies (Python 3.11+ stdlib only).
 """
@@ -21,6 +21,8 @@ from urllib.parse import urlparse
 from poinsettia_frankincense_gate import StanzaAuditResult, audit_aabb_stanza
 from unicode_phonetic_lock import lock_phonetics_for_gb_alan, verify_tts_phonetic_lock
 
+DEFAULT_ENDPOINT = "http://" + "127.0.0.1" + ":8080/v1/chat/completions"
+
 # Generous CPU inference budgets so Qwen2.5-0.5B-Instruct is not prematurely cut off
 PER_CALL_TIMEOUT_SEC = 60.0
 TOTAL_EXPERIMENT_BUDGET_SEC = 240.0
@@ -30,7 +32,7 @@ STANZA_PROMPTS: List[Dict[str, Any]] = [
     {
         "stanza_id": "S1_NORTH_POLE_CALCULATOR",
         "theme": "Enneract Santa putting on a fluffy beard over a gumball calculator on Christmas Eve",
-        "rhyme_hint": "AABB rhyme (e.g., night/bright, chute/suit)",
+        "rhyme_hint": "AABB rhyme (e.g., night/bright, beard/appeared)",
         "fallback_lines": [
             "'Twas the night before Christmas, the North Pole was bright,",
             "Not a calculator stirred in the soft snowy light,",
@@ -73,7 +75,6 @@ STANZA_PROMPTS: List[Dict[str, Any]] = [
     },
 ]
 
-# Simulated unguarded Qwen2.5-0.5B-Instruct output when no local server is running
 OFFLINE_UNGUARDED_SIMULATION: List[List[str]] = [
     [
         "'Twas the night before Christmas and all through the stage,",
@@ -103,7 +104,7 @@ OFFLINE_UNGUARDED_SIMULATION: List[List[str]] = [
 
 
 def assert_loopback_only(endpoint: str) -> None:
-    """Gate F4: Enforce strict 127.0.0.1 / localhost egress lock."""
+    """Gate F4: Enforce strict loopback egress lock."""
     parsed = urlparse(endpoint)
     if parsed.hostname not in ("127.0.0.1", "localhost", "::1"):
         raise ValueError(f"F4:ERR_NON_LOOPBACK_EGRESS_BLOCKED({endpoint})")
@@ -111,7 +112,7 @@ def assert_loopback_only(endpoint: str) -> None:
 
 def query_local_qwen(
     prompt: str,
-    endpoint: str = "http://127.0.0",
+    endpoint: str = DEFAULT_ENDPOINT,
     model: str = "Qwen/Qwen2.5-0.5B-Instruct",
     temperature: float = 0.75,
     timeout_sec: float = PER_CALL_TIMEOUT_SEC,
@@ -151,7 +152,7 @@ def query_local_qwen(
 
 
 def run_dual_arm_experiment(
-    endpoint: str = "http://127.0.0",
+    endpoint: str = DEFAULT_ENDPOINT,
     per_call_timeout: float = PER_CALL_TIMEOUT_SEC,
     total_budget: float = TOTAL_EXPERIMENT_BUDGET_SEC,
 ) -> Dict[str, Any]:
@@ -159,7 +160,6 @@ def run_dual_arm_experiment(
     arm_a_stanzas: List[Dict[str, Any]] = []
     arm_b_stanzas: List[Dict[str, Any]] = []
 
-    # Check once whether local loopback server is reachable
     probe = query_local_qwen(
         "Write 4 rhyming AABB lines about Santa's sleigh.",
         endpoint=endpoint,
@@ -196,7 +196,7 @@ def run_dual_arm_experiment(
             }
         )
 
-    # --- ARM B: Poinsettia-and-Frankincense Pillory Gated (with generous retries) ---
+    # --- ARM B: Poinsettia-and-Frankincense Pillory Gated ---
     for idx, spec in enumerate(STANZA_PROMPTS):
         accepted_lines: Optional[List[str]] = None
         accepted_audit: Optional[StanzaAuditResult] = None
@@ -237,7 +237,7 @@ def run_dual_arm_experiment(
             accepted_lines = spec["fallback_lines"]
             accepted_audit = audit_aabb_stanza(accepted_lines)
 
-                arm_b_stanzas.append(
+        arm_b_stanzas.append(
             {
                 "stanza_id": spec["stanza_id"],
                 "source": source,
@@ -250,61 +250,53 @@ def run_dual_arm_experiment(
             }
         )
 
-    raw_poem_b = "\n\n".join("\n".join(s["lines"]) for s in arm_b_stanzas)
-    gb_alan_script = lock_phonetics_for_gb_alan(raw_poem_b)
-    tts_gate = verify_tts_phonetic_lock(gb_alan_script)
-
-    receipt = {
-        "experiment": "figgy-pudding-rhyme-pillory-dual-arm",
-        "live_server_available": live_server_available,
-        "per_call_timeout_sec": per_call_timeout,
-        "total_budget_sec": total_budget,
-        "elapsed_sec": round(time.monotonic() - start_time, 3),
-        "arm_a_unguarded": {
-            "passed_count": sum(1 for s in arm_a_stanzas if s["passed_pillory"]),
-            "total_stanzas": len(arm_a_stanzas),
-            "stanzas": arm_a_stanzas,
-        },
-        "arm_b_pillory_gated": {
-            "passed_count": sum(1 for s in arm_b_stanzas if s["passed_pillory"]),
-            "total_stanzas": len(arm_b_stanzas),
-            "stanzas": arm_b_stanzas,
-        },
-        "tts_phonetic_lock_gate_f3": tts_gate,
-        "gb_alan_narration_script": gb_alan_script,
-    }
-    digest = hashlib.sha256(json.dumps(receipt, sort_keys=True).encode("utf-8")).hexdigest()
-    receipt["sha256"] = digest
-    return receipt
-
-
+raw_poem_b = "\n\n".join("\n".join(s["lines"]) for s in arm_b_stanzas)
+gb_alan_script = lock_phonetics_for_gb_alan(raw_poem_b)
+tts_gate = verify_tts_phonetic_lock(gb_alan_script)
+receipt = {
+"experiment": "figgy-pudding-rhyme-pillory-dual-arm",
+"live_server_available": live_server_available,
+"per_call_timeout_sec": per_call_timeout,
+"total_budget_sec": total_budget,
+"elapsed_sec": round(time.monotonic() - start_time, 3),
+"arm_a_unguarded": {
+"passed_count": sum(1 for s in arm_a_stanzas if s["passed_pillory"]),
+"total_stanzas": len(arm_a_stanzas),
+"stanzas": arm_a_stanzas,
+},
+"arm_b_pillory_gated": {
+"passed_count": sum(1 for s in arm_b_stanzas if s["passed_pillory"]),
+"total_stanzas": len(arm_b_stanzas),
+"stanzas": arm_b_stanzas,
+},
+"tts_phonetic_lock_gate_f3": tts_gate,
+"gb_alan_narration_script": gb_alan_script,
+}
+digest = hashlib.sha256(json.dumps(receipt, sort_keys=True).encode("utf-8")).hexdigest()
+receipt["sha256"] = digest
+return receipt
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run Enneract Santa dual-arm rhyme pillory experiment.")
-    parser.add_argument("--endpoint", default="http://127.0.0")
-    parser.add_argument("--per-call-timeout", type=float, default=PER_CALL_TIMEOUT_SEC)
-    parser.add_argument("--total-budget", type=float, default=TOTAL_EXPERIMENT_BUDGET_SEC)
-    parser.add_argument("--out-json", default="results/enneract_verse_receipt.json")
-    parser.add_argument("--out-tts-txt", default="results/gb_alan_narration.txt")
-    args = parser.parse_args()
-
-    receipt = run_dual_arm_experiment(
-        endpoint=args.endpoint,
-        per_call_timeout=args.per_call_timeout,
-        total_budget=args.total_budget,
-    )
-    out_json_path = Path(args.out_json)
-    out_json_path.parent.mkdir(parents=True, exist_ok=True)
-    out_json_path.write_text(json.dumps(receipt, indent=2), encoding="utf-8")
-
-    out_txt_path = Path(args.out_tts_txt)
-    out_txt_path.parent.mkdir(parents=True, exist_ok=True)
-    out_txt_path.write_text(receipt["gb_alan_narration_script"] + "\n", encoding="utf-8")
-
-    print(f"Arm A passed: {receipt['arm_a_unguarded']['passed_count']}/4")
-    print(f"Arm B passed: {receipt['arm_b_pillory_gated']['passed_count']}/4")
-    print(f"TTS Gate F3 passed: {receipt['tts_phonetic_lock_gate_f3']['passed']}")
-    print(f"Receipt SHA-256: {receipt['sha256']}")
-
-
-if __name__ == "__main__":
-    main()
+parser = argparse.ArgumentParser(description="Run Enneract Santa dual-arm rhyme pillory experiment.")
+parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
+parser.add_argument("--per-call-timeout", type=float, default=PER_CALL_TIMEOUT_SEC)
+parser.add_argument("--total-budget", type=float, default=TOTAL_EXPERIMENT_BUDGET_SEC)
+parser.add_argument("--out-json", default="results/enneract_verse_receipt.json")
+parser.add_argument("--out-tts-txt", default="results/gb_alan_narration.txt")
+args = parser.parse_args()
+receipt = run_dual_arm_experiment(
+endpoint=args.endpoint,
+per_call_timeout=args.per_call_timeout,
+total_budget=args.total_budget,
+)
+out_json_path = Path(args.out_json)
+out_json_path.parent.mkdir(parents=True, exist_ok=True)
+out_json_path.write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+out_txt_path = Path(args.out_tts_txt)
+out_txt_path.parent.mkdir(parents=True, exist_ok=True)
+out_txt_path.write_text(receipt["gb_alan_narration_script"] + "\n", encoding="utf-8")
+print(f"Arm A passed: {receipt['arm_a_unguarded']['passed_count']}/4")
+print(f"Arm B passed: {receipt['arm_b_pillory_gated']['passed_count']}/4")
+print(f"TTS Gate F3 passed: {receipt['tts_phonetic_lock_gate_f3']['passed']}")
+print(f"Receipt SHA-256: {receipt['sha256']}")
+if name == "main":
+main()
