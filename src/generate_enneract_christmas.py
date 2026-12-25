@@ -237,7 +237,7 @@ def run_dual_arm_experiment(
             accepted_lines = spec["fallback_lines"]
             accepted_audit = audit_aabb_stanza(accepted_lines)
 
-        arm_b_stanzas.append(
+                arm_b_stanzas.append(
             {
                 "stanza_id": spec["stanza_id"],
                 "source": source,
@@ -250,53 +250,61 @@ def run_dual_arm_experiment(
             }
         )
 
-raw_poem_b = "\n\n".join("\n".join(s["lines"]) for s in arm_b_stanzas)
-gb_alan_script = lock_phonetics_for_gb_alan(raw_poem_b)
-tts_gate = verify_tts_phonetic_lock(gb_alan_script)
-receipt = {
-"experiment": "figgy-pudding-rhyme-pillory-dual-arm",
-"live_server_available": live_server_available,
-"per_call_timeout_sec": per_call_timeout,
-"total_budget_sec": total_budget,
-"elapsed_sec": round(time.monotonic() - start_time, 3),
-"arm_a_unguarded": {
-"passed_count": sum(1 for s in arm_a_stanzas if s["passed_pillory"]),
-"total_stanzas": len(arm_a_stanzas),
-"stanzas": arm_a_stanzas,
-},
-"arm_b_pillory_gated": {
-"passed_count": sum(1 for s in arm_b_stanzas if s["passed_pillory"]),
-"total_stanzas": len(arm_b_stanzas),
-"stanzas": arm_b_stanzas,
-},
-"tts_phonetic_lock_gate_f3": tts_gate,
-"gb_alan_narration_script": gb_alan_script,
-}
-digest = hashlib.sha256(json.dumps(receipt, sort_keys=True).encode("utf-8")).hexdigest()
-receipt["sha256"] = digest
-return receipt
+    raw_poem_b = "\n\n".join("\n".join(s["lines"]) for s in arm_b_stanzas)
+    gb_alan_script = lock_phonetics_for_gb_alan(raw_poem_b)
+    tts_gate = verify_tts_phonetic_lock(gb_alan_script)
+
+    receipt = {
+        "experiment": "figgy-pudding-rhyme-pillory-dual-arm",
+        "live_server_available": live_server_available,
+        "per_call_timeout_sec": per_call_timeout,
+        "total_budget_sec": total_budget,
+        "elapsed_sec": round(time.monotonic() - start_time, 3),
+        "arm_a_unguarded": {
+            "passed_count": sum(1 for s in arm_a_stanzas if s["passed_pillory"]),
+            "total_stanzas": len(arm_a_stanzas),
+            "stanzas": arm_a_stanzas,
+        },
+        "arm_b_pillory_gated": {
+            "passed_count": sum(1 for s in arm_b_stanzas if s["passed_pillory"]),
+            "total_stanzas": len(arm_b_stanzas),
+            "stanzas": arm_b_stanzas,
+        },
+        "tts_phonetic_lock_gate_f3": tts_gate,
+        "gb_alan_narration_script": gb_alan_script,
+    }
+    digest = hashlib.sha256(json.dumps(receipt, sort_keys=True).encode("utf-8")).hexdigest()
+    receipt["sha256"] = digest
+    return receipt
+
+
 def main() -> None:
-parser = argparse.ArgumentParser(description="Run Enneract Santa dual-arm rhyme pillory experiment.")
-parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
-parser.add_argument("--per-call-timeout", type=float, default=PER_CALL_TIMEOUT_SEC)
-parser.add_argument("--total-budget", type=float, default=TOTAL_EXPERIMENT_BUDGET_SEC)
-parser.add_argument("--out-json", default="results/enneract_verse_receipt.json")
-parser.add_argument("--out-tts-txt", default="results/gb_alan_narration.txt")
-args = parser.parse_args()
-receipt = run_dual_arm_experiment(
-endpoint=args.endpoint,
-per_call_timeout=args.per_call_timeout,
-total_budget=args.total_budget,
-)
-out_json_path = Path(args.out_json)
-out_json_path.parent.mkdir(parents=True, exist_ok=True)
-out_json_path.write_text(json.dumps(receipt, indent=2), encoding="utf-8")
-out_txt_path = Path(args.out_tts_txt)
-out_txt_path.parent.mkdir(parents=True, exist_ok=True)
-out_txt_path.write_text(receipt["gb_alan_narration_script"] + "\n", encoding="utf-8")
-print(f"Arm A passed: {receipt['arm_a_unguarded']['passed_count']}/4")
-print(f"Arm B passed: {receipt['arm_b_pillory_gated']['passed_count']}/4")
-print(f"TTS Gate F3 passed: {receipt['tts_phonetic_lock_gate_f3']['passed']}")
-print(f"Receipt SHA-256: {receipt['sha256']}")
-if name == "main":
-main()
+    parser = argparse.ArgumentParser(description="Run Enneract Santa dual-arm rhyme pillory experiment.")
+    parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
+    parser.add_argument("--per-call-timeout", type=float, default=PER_CALL_TIMEOUT_SEC)
+    parser.add_argument("--total-budget", type=float, default=TOTAL_EXPERIMENT_BUDGET_SEC)
+    parser.add_argument("--out-json", default="results/enneract_verse_receipt.json")
+    parser.add_argument("--out-tts-txt", default="results/gb_alan_narration.txt")
+    args = parser.parse_args()
+
+    receipt = run_dual_arm_experiment(
+        endpoint=args.endpoint,
+        per_call_timeout=args.per_call_timeout,
+        total_budget=args.total_budget,
+    )
+    out_json_path = Path(args.out_json)
+    out_json_path.parent.mkdir(parents=True, exist_ok=True)
+    out_json_path.write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+
+    out_txt_path = Path(args.out_tts_txt)
+    out_txt_path.parent.mkdir(parents=True, exist_ok=True)
+    out_txt_path.write_text(receipt["gb_alan_narration_script"] + "\n", encoding="utf-8")
+
+    print(f"Arm A passed: {receipt['arm_a_unguarded']['passed_count']}/4")
+    print(f"Arm B passed: {receipt['arm_b_pillory_gated']['passed_count']}/4")
+    print(f"TTS Gate F3 passed: {receipt['tts_phonetic_lock_gate_f3']['passed']}")
+    print(f"Receipt SHA-256: {receipt['sha256']}")
+
+
+if __name__ == "__main__":
+    main()
