@@ -1,0 +1,180 @@
+{
+  "experiment": "figgy-pudding-rhyme-pillory-dual-arm",
+  "live_server_available": true,
+  "per_call_timeout_sec": 60.0,
+  "total_budget_sec": 240.0,
+  "elapsed_sec": 22.612,
+  "arm_a_unguarded": {
+    "passed_count": 0,
+    "total_stanzas": 4,
+    "stanzas": [
+      {
+        "stanza_id": "S1_NORTH_POLE_CALCULATOR",
+        "source": "live_qwen_unguarded",
+        "lines": [
+          "Enneract Santa put on a gumball, he made the calculator shine bright,",
+          "His beard grew big and strong in a night so warm"
+        ],
+        "passed_pillory": false,
+        "rhyme_keys": [],
+        "syllable_counts": [],
+        "errors": [
+          "F1:ERR_STANZA_LINE_COUNT(expected=4,got=2)"
+        ]
+      },
+      {
+        "stanza_id": "S2_FRANKINCENSE_AND_MYRRH",
+        "source": "live_qwen_unguarded",
+        "lines": [
+          "Reindeer's hooves, so dense and fine,",
+          "Hunt the nine-dimensional hypercube",
+          "Frankincense, myrrh, they carry it tight"
+        ],
+        "passed_pillory": false,
+        "rhyme_keys": [],
+        "syllable_counts": [],
+        "errors": [
+          "F1:ERR_STANZA_LINE_COUNT(expected=4,got=3)"
+        ]
+      },
+      {
+        "stanza_id": "S3_SEVEN_PRISMS_NOT_ONE_JUDGE",
+        "source": "live_qwen_unguarded",
+        "lines": [
+          "Seven bright prisms shine, showing rules and kindness, refusing to judge"
+        ],
+        "passed_pillory": false,
+        "rhyme_keys": [],
+        "syllable_counts": [],
+        "errors": [
+          "F1:ERR_STANZA_LINE_COUNT(expected=4,got=1)"
+        ]
+      },
+      {
+        "stanza_id": "S4_FIGGY_PUDDING_FINALE",
+        "source": "live_qwen_unguarded",
+        "lines": [
+          "Figgy pudding shared, merry wishes wished. Enneract sleigh flies away, love and joy"
+        ],
+        "passed_pillory": false,
+        "rhyme_keys": [],
+        "syllable_counts": [],
+        "errors": [
+          "F1:ERR_STANZA_LINE_COUNT(expected=4,got=1)"
+        ]
+      }
+    ]
+  },
+  "arm_b_pillory_gated": {
+    "passed_count": 4,
+    "total_stanzas": 4,
+    "stanzas": [
+      {
+        "stanza_id": "S1_NORTH_POLE_CALCULATOR",
+        "source": "deterministic_holiday_fallback",
+        "attempts": 4,
+        "lines": [
+          "'Twas the night before Christmas, the North Pole was bright,",
+          "Not a calculator stirred in the soft snowy light,",
+          "Enneract Santa adjusted his fluffy white beard,",
+          "And polished the gumballs before he appeared."
+        ],
+        "passed_pillory": true,
+        "rhyme_keys": [
+          "AYT",
+          "AYT",
+          "EERD",
+          "EERD"
+        ],
+        "syllable_counts": [
+          13,
+          14,
+          13,
+          13
+        ],
+        "errors": []
+      },
+      {
+        "stanza_id": "S2_FRANKINCENSE_AND_MYRRH",
+        "source": "deterministic_holiday_fallback",
+        "attempts": 4,
+        "lines": [
+          "The sleigh bells were jingling through snowflakes so dense,",
+          "Loaded high with bright ribbons and sweet frankincense,",
+          "With nine-dimensional prisms and bundles of myrrh,",
+          "Not a single quantized reindeer decided to stir."
+        ],
+        "passed_pillory": true,
+        "rhyme_keys": [
+          "ENS",
+          "ENS",
+          "UR",
+          "UR"
+        ],
+        "syllable_counts": [
+          12,
+          12,
+          12,
+          14
+        ],
+        "errors": []
+      },
+      {
+        "stanza_id": "S3_SEVEN_PRISMS_NOT_ONE_JUDGE",
+        "source": "deterministic_holiday_fallback",
+        "attempts": 4,
+        "lines": [
+          "He hung seven glass prisms right onto the tree,",
+          "Refracting warm stories with sparkle and glee,",
+          "For a pocket-sized robot with tinsel and bells,",
+          "Never judges a human, whatever it tells."
+        ],
+        "passed_pillory": true,
+        "rhyme_keys": [
+          "EE",
+          "EE",
+          "ELZ",
+          "ELZ"
+        ],
+        "syllable_counts": [
+          11,
+          11,
+          13,
+          12
+        ],
+        "errors": []
+      },
+      {
+        "stanza_id": "S4_FIGGY_PUDDING_FINALE",
+        "source": "deterministic_holiday_fallback",
+        "attempts": 4,
+        "lines": [
+          "Then he scooped figgy pudding and boarded his sleigh,",
+          "And whistled his circuits to lighten the way,",
+          "Calling out as his hypercube soared out of sight,",
+          "'Merry Christmas to all, and a gentle good night!'"
+        ],
+        "passed_pillory": true,
+        "rhyme_keys": [
+          "AY",
+          "AY",
+          "AYT",
+          "AYT"
+        ],
+        "syllable_counts": [
+          13,
+          11,
+          13,
+          12
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "tts_phonetic_lock_gate_f3": {
+    "passed": true,
+    "errors": []
+  },
+  "gb_alan_narration_script": "'Twas the night before Christmas, the North Pole was bright,\nNot a calculator stirred in the soft snowy light,\nEN-er-akt Santa adjusted his fluffy white beard,\nAnd polished the gumballs before he appeared.\n\nThe sleigh bells were jingling through snowflakes so dense,\nLoaded high with bright ribbons and sweet FRANG-kin-sens,\nWith nine-dimensional prisms and bundles of mur,\nNot a single quantized reindeer decided to stir.\n\nHe hung seven glass prisms right onto the tree,\nRefracting warm stories with sparkle and glee,\nFor a pocket-sized robot with tinsel and bells,\nNever judges a human, whatever it tells.\n\nThen he scooped FIG-ee pudding and boarded his sleigh,\nAnd whistled his circuits to lighten the way,\nCalling out as his hypercube soared out of sight,\n'Merry Christmas to all, and a gentle good night!'",
+  "sha256": "f4d652ee8eee896e546220665ff3d2e87f022ce09366ea35931ec62a13b5fa91"
+}
