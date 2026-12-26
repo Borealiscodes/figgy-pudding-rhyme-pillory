@@ -2,6 +2,16 @@
 
 > **⚠ UI / Visualizer Notice:** The HTML canvas animation in `index.html` is currently broken 💔, **but the audio player works ▶️**—you can still hit play in the browser (or open `./enneract_santa_gb_alan.wav` directly) to hear GB Alan solemnly narrate the *"F-I-G-E pudding"* artifact in full.
 
+### 🔗 Why Chaining Everything in One CI Run Matters Beyond Holiday Parodies
+
+Running the LLM, deterministic gates, and neural TTS in a single unedited CI job (`pillory_ci.yml`) exposed a classic **"hand-off bug"**: our own uppercase stress rule (`"FIG-ee"`) tricked the downstream British voice into spelling out **"F-I-G-E pudding."** In high-stakes pipelines, that exact same pattern causes real harm:
+
+* **Healthcare & Screen Readers:** Capitalizing medical terms or dosages for visual clarity can trick downstream text-to-speech engines into spelling out acronyms or misreading critical instructions aloud to blind patients and clinicians.
+* **Legal & Witness Records:** Passing LLM summaries through rule-based redaction or formatting scripts can silently corrupt dates, citations, or actor attribution without throwing a code error.
+* **Multi-Stage AI Agents:** Testing an LLM and its safety filters separately hides what happens when one layer's "fixed" output breaks the hidden assumptions of the next tool in the chain.
+* **Air-Gapped Accountability:** Capturing the full chain—from raw model collapse to deterministic fallback to final audio—under one offline SHA-256 receipt proves the system fails safely with zero cloud leaks.
+
+
 **Can a tiny 0.5B language model survive the *Poinsettia-and-Frankincense Phonetic Gate* to write an *Enneract Santa* Christmas parody—and let GB Alan narrate it without tripping over jargon?**
 
 **⚠ Status:** Under Construction — Exploratory Pedagogical & Falsification Prototype (ARM64 / Termux & CPU CI Ready)
