@@ -1,5 +1,7 @@
 # 🎅🍮 figgy-pudding-rhyme-pillory
 
+> **⚠ UI / Visualizer Notice:** The HTML canvas animation in `index.html` is currently broken 💔, **but the audio player works ▶️**—you can still hit play in the browser (or open `./enneract_santa_gb_alan.wav` directly) to hear GB Alan solemnly narrate the *"F-I-G-E pudding"* artifact in full.
+
 **Can a tiny 0.5B language model survive the *Poinsettia-and-Frankincense Phonetic Gate* to write an *Enneract Santa* Christmas parody—and let GB Alan narrate it without tripping over jargon?**
 
 **⚠ Status:** Under Construction — Exploratory Pedagogical & Falsification Prototype (ARM64 / Termux & CPU CI Ready)
